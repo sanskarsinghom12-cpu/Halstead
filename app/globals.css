@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-line dark:border-lineDark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink dark:bg-ink dark:text-paper antialiased;
+    font-feature-settings: 'ss01' 1, 'ss02' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, deliberate focus states — never remove outline without replacing it */
+  :focus-visible {
+    outline: 2px solid theme('colors.moss');
+    outline-offset: 3px;
+  }
+  .dark :focus-visible {
+    outline: 2px solid theme('colors.stone');
+  }
+
+  ::selection {
+    background-color: theme('colors.moss');
+    color: theme('colors.paper');
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-widest2 text-stone2 dark:text-stone;
+  }
+
+  .hairline {
+    @apply border-t border-line dark:border-lineDark;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper dark:bg-paper dark:text-ink
+      px-7 py-3.5 text-[13px] uppercase tracking-widest2 font-mono font-medium
+      transition-all duration-300 ease-editorial
+      hover:opacity-80 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-ink dark:border-paper
+      text-ink dark:text-paper px-7 py-3.5 text-[13px] uppercase tracking-widest2 font-mono font-medium
+      transition-all duration-300 ease-editorial
+      hover:bg-ink hover:text-paper dark:hover:bg-paper dark:hover:text-ink active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-[13px] uppercase tracking-widest2 font-mono
+      border-b border-current pb-0.5 transition-opacity duration-300 hover:opacity-60;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-stone/20 dark:bg-lineDark animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.25) 20%,
+      rgba(255, 255, 255, 0.35) 60%,
+      rgba(255, 255, 255, 0)
+    );
+    background-size: 1400px 100%;
+  }
+}
